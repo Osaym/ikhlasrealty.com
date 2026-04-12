@@ -1,23 +1,34 @@
-/* Smooth Scrolling with Snap */
+/* Smooth Scrolling */
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y mandatory;
     overflow-y: scroll;
 }
 
 body {
-    scroll-snap-type: y mandatory;
+    scroll-snap-type: none;
 }
 
 /* Snap Sections */
 section {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    scroll-snap-align: none;
+    scroll-snap-stop: none;
 }
 
 /* Adjust for fixed header */
 section {
     scroll-margin-top: 80px;
+}
+
+/* Footer scroll margin - should be zero to be fully visible */
+footer {
+    scroll-margin-top: 0;
+}
+
+/* On mobile, ensure proper footer accessibility */
+@media (max-width: 768px) {
+    footer {
+        scroll-behavior: smooth;
+    }
 }
 
 /* Hero Overlay for Better Readability */
@@ -714,6 +725,17 @@ a, button {
 /* Iframe Container */
 .iframe-container {
     animation: zoom-in 0.8s ease-out;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .iframe-container {
+        padding: 0 0;
+    }
 }
 
 @keyframes zoom-in {
@@ -725,6 +747,72 @@ a, button {
         opacity: 1;
         transform: scale(1);
     }
+}
+
+/* Iframe Wrapper Container */
+.iframe-wrapper {
+    width: 100%;
+    position: relative;
+    overflow: visible;
+    scroll-snap-type: none;
+}
+
+@media (max-width: 768px) {
+    .iframe-wrapper {
+        height: 85vh;
+        max-height: 85vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        pointer-events: auto;
+        position: relative;
+        z-index: 10;
+        -webkit-user-select: auto;
+        user-select: auto;
+        -webkit-bounce: true;
+        overscroll-behavior: contain;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .iframe-wrapper {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+/* Make iframe responsive on mobile */
+#listings iframe {
+    width: 100%;
+    border: none;
+    display: block;
+    scroll-snap-type: none;
+}
+
+@media (max-width: 768px) {
+    #listings iframe {
+        width: 100% !important;
+        height: 85vh !important;
+        border: 1px solid #e5e7eb;
+        pointer-events: auto !important;
+        touch-action: auto !important;
+        -webkit-user-select: auto !important;
+        user-select: auto !important;
+        display: block !important;
+    }
+}
+
+@media (min-width: 769px) {
+    #listings iframe {
+        height: 900px !important;
+    }
+}
+
+#listings {
+    overflow: visible;
+    scroll-snap-type: none;
 }
 
 /* Stagger Fade In */
@@ -770,9 +858,11 @@ section h2::after {
     transition: all 0.3s ease-in-out;
 }
 
-#listings iframe:hover {
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-    transform: translateY(-5px);
+@media (min-width: 769px) {
+    #listings iframe:hover {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        transform: translateY(-5px);
+    }
 }
 
 /* Profile Image Enhancement */
@@ -798,7 +888,18 @@ section h2::after {
 
 /* Header Styling */
 header {
-    z-index: 1000;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure footer is always reachable */
+footer {
+    margin-top: auto;
+    position: relative;
+    z-index: 10;
 }
 
 /* Hamburger Icon Animation */

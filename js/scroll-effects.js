@@ -115,3 +115,41 @@ if (window.innerWidth >= 1024) {
   });
 }
 
+// Enhanced iframe scrolling for mobile
+document.addEventListener('DOMContentLoaded', () => {
+  const iframeWrapper = document.querySelector('.iframe-wrapper');
+  const iframe = document.querySelector('#listings iframe');
+  
+  if (iframeWrapper && iframe) {
+    // Enable pointer events on the iframe
+    iframe.style.pointerEvents = 'auto';
+    
+    // Allow page scroll when user reaches bottom of iframe wrapper
+    iframeWrapper.addEventListener('scroll', () => {
+      const isAtBottom = iframeWrapper.scrollTop + iframeWrapper.clientHeight >= iframeWrapper.scrollHeight - 10;
+      const isAtTop = iframeWrapper.scrollTop === 0;
+      
+      if (isAtBottom) {
+        // User reached bottom - allow page to scroll
+        iframeWrapper.style.overflowY = 'visible';
+        document.body.style.overscrollBehavior = 'auto';
+      } else if (isAtTop) {
+        // User back at top - re-enable iframe scroll if needed
+        iframeWrapper.style.overflowY = 'auto';
+      }
+    }, { passive: true });
+    
+    // Detect wheel events for better scroll momentum
+    iframeWrapper.addEventListener('wheel', (e) => {
+      const isAtBottom = iframeWrapper.scrollTop + iframeWrapper.clientHeight >= iframeWrapper.scrollHeight - 10;
+      const isAtTop = iframeWrapper.scrollTop === 0;
+      
+      // If scrolling down at bottom or up at top, allow page scroll
+      if ((isAtBottom && e.deltaY > 0) || (isAtTop && e.deltaY < 0)) {
+        e.preventDefault();
+        window.scrollBy(0, e.deltaY);
+      }
+    }, { passive: false });
+  }
+});
+
