@@ -851,6 +851,14 @@ section h2::after {
     border-radius: 2px;
 }
 
+/* Keep Featured Listings heading centered on desktop */
+#listings h2 {
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Card Hover Effect for Listings */
 #listings iframe {
     border-radius: 12px;
