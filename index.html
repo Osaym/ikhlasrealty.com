@@ -12,7 +12,7 @@
     <!-- iMessage Preview Integration -->
     <meta property="og:title" content="Ikhlas Hussain - Realtor" />
     <meta property="og:description" content="Find your dream home in Massachusetts with the help of acclaimed realtor Ikhlas Hussain.">
-    <meta property="og:image" content="https://www.ikhlasrealty.com/images/IkhlasRealty2.webp" />
+    <meta property="og:image" content="https://www.ikhlasrealty.com/assets/images/IkhlasRealty2.webp" />
     <meta property="og:url" content="https://www.ikhlasrealty.com">
     <meta property="og:type" content="website"> 
 
@@ -21,26 +21,30 @@
     <link rel="preconnect" href="https://www.ikhlasrealty.com">
 
     <title>IkhlasRealty.com</title>
-    <link rel="icon" type="image/x-icon" href="/images/ikhlasHussain2.jpeg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4NRLVX72P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Y4NRLVX72P');
+    </script>
+    <link rel="icon" type="image/x-icon" href="assets/images/ikhlasHussain2.jpeg">
+    <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script>
   </head>
 
   <body class="bg-gray-100 font-sans leading-normal tracking-normal">
     <!-- NavBar Here -->
     <header class="bg-white sticky top-0 shadow-md">
       <nav class="flex justify-between items-center w-[92%] mx-auto py-4">
-          <div class="flex items-center gap-4">
-              <img class="w-16 cursor-pointer" src="/images/IkhlasRealty.png" alt="Ikhlas Realty Logo">
+          <div class="flex items-center gap-3 sm:gap-4">
+              <img class="w-12 sm:w-16 cursor-pointer" src="assets/images/IkhlasRealty.png" alt="Ikhlas Realty Logo">
               <div class="name-header">
-                <h1 class="text-2xl md:text-3xl font-black gradient-name-text">
+                <h1 class="text-xl sm:text-2xl md:text-3xl font-black gradient-name-text">
                   Ikhlas Hussain
                 </h1>
-                <p class="text-xs md:text-sm text-gray-600 tracking-wider">REALTOR®</p>
+                <p class="text-[11px] sm:text-xs md:text-sm text-gray-600 tracking-wider">REALTOR®</p>
               </div>
           </div>
           
@@ -88,8 +92,10 @@
           
           <!-- Mobile Menu Button -->
           <div class="flex items-center gap-4">
-            <button id="mobile-menu-button" class="md:hidden text-3xl cursor-pointer text-gray-800 z-50">
-              <ion-icon name="menu"></ion-icon>
+            <button id="mobile-menu-button" class="md:hidden cursor-pointer text-gray-800 z-50" aria-label="Toggle navigation">
+              <svg id="mobile-menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+              </svg>
             </button>
           </div>
       </nav>
@@ -158,33 +164,51 @@
       </div>
     </header>
     <!-- Hero section -->
-    <section id="home" class="bg-cover bg-center h-screen flex flex-col justify-center items-center text-white bg-overlay relative overflow-hidden" style="background-image: url('/images/neighborhood.webp');">
-      <!-- Animated Background Gradient Orbs -->
-      <div class="absolute inset-0 overflow-hidden pointer-events-none">
-        <div class="gradient-orb gradient-orb-1"></div>
-        <div class="gradient-orb gradient-orb-2"></div>
-        <div class="gradient-orb gradient-orb-3"></div>
-      </div>
-      
-      <div class="container mx-auto text-center px-4 fade-in-up relative z-10">
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight animate-fade-in text-glow-animated">Life takes you to unexpected places,</h1>
-          <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight animate-fade-in-delayed text-glow-animated">love always brings you home.</h1>
-          <p class="text-lg sm:text-xl md:text-2xl mb-10 max-w-3xl mx-auto animate-fade-in-more-delayed">For all your real estate needs.</p>
-          <a href="#contact" class="cta-button bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-full inline-block animate-fade-in-most-delayed pulse-on-hover">Call for a free consultancy</a>
+    <section id="home" class="bg-cover bg-center min-h-[calc(100vh-80px)] flex flex-col justify-center items-center text-white bg-overlay relative overflow-hidden" style="background-image: url('assets/images/neighborhood.webp');">
+      <div class="container mx-auto text-center px-6 py-20 relative z-10 max-w-4xl">
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-[1.15] tracking-tight text-white hero-headline">
+            <span class="block">
+              <span class="hero-word" style="--d: 0.06s">Life</span>
+              <span class="hero-word" style="--d: 0.13s">takes</span>
+              <span class="hero-word" style="--d: 0.20s">you</span>
+              <span class="hero-word" style="--d: 0.27s">to</span>
+              <span class="hero-word" style="--d: 0.34s">unexpected</span>
+              <span class="hero-word" style="--d: 0.41s">places</span><span class="hero-punct" style="--d: 0.54s">,</span>
+            </span>
+            <span class="block text-blue-200 mt-1">
+              <span class="hero-word" style="--d: 0.58s">love</span>
+              <span class="hero-word" style="--d: 0.65s">always</span>
+              <span class="hero-word" style="--d: 0.72s">brings</span>
+              <span class="hero-word" style="--d: 0.79s">you</span>
+              <span class="hero-word" style="--d: 0.86s">home</span><span class="hero-punct hero-punct-period" style="--d: 0.99s">.</span>
+            </span>
+          </h1>
+          <p class="hero-subtitle text-lg sm:text-xl md:text-2xl mb-10 max-w-xl mx-auto text-gray-200 font-light leading-relaxed">For all your real estate needs.</p>
+          <div class="hero-actions flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#contact" class="cta-button bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3.5 px-8 rounded-full inline-flex items-center justify-center w-full sm:w-auto">Call for a free consultancy</a>
+            <a href="#listings" class="bg-white/10 hover:bg-white/20 border border-white/30 backdrop-blur-sm text-white font-semibold py-3.5 px-8 rounded-full inline-flex items-center justify-center w-full sm:w-auto transition-all duration-300">View Listings</a>
+          </div>
       </div>
     </section>
 
     <!-- Listings Section -->
-    <section id="listings" class="bg-white py-20 relative">
+    <section id="listings" class="bg-white py-20 relative overflow-x-clip">
       <!-- Decorative Elements -->
       <div class="absolute top-0 left-0 w-32 h-32 bg-blue-500 rounded-full opacity-10 blur-3xl"></div>
       <div class="absolute bottom-0 right-0 w-40 h-40 bg-purple-500 rounded-full opacity-10 blur-3xl"></div>
       
       <div class="container mx-auto px-4 relative z-10">
-        <h2 class="text-4xl font-semibold text-gray-800 text-center mb-16 pb-4 animated-gradient-text">Featured Listings</h2>
-        <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto slide-in-left">Browse our current listings and find your perfect property in Massachusetts</p>
-        <p class="text-center text-sm text-blue-600 mb-4 md:hidden">👆 Scroll to see all listings 👇</p>
-        <div class="iframe-wrapper">
+        <h2 data-reveal class="text-3xl sm:text-4xl font-semibold text-gray-800 text-center mb-6 pb-3 animated-gradient-text">Featured Listings</h2>
+        <p data-reveal style="--d: 0.20s" class="w-full max-w-2xl mx-auto text-center text-gray-600 mb-6 md:mb-8 px-2">Browse our current listings and find your perfect property in Massachusetts</p>
+        <div data-reveal style="--d: 0.22s" class="flex justify-center mb-6 md:hidden">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-medium shadow-sm">
+            <svg class="w-3.5 h-3.5 text-blue-500 scroll-hint-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            Scroll inside to browse all listings
+          </span>
+        </div>
+        <div data-reveal style="--d: 0.26s" class="iframe-wrapper">
           <iframe src="https://camberrealestate.com/current-listings/" scrolling="yes" frameborder="0" class="rounded-lg" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
         </div>
       </div>
@@ -197,20 +221,20 @@
         <div class="geometric-pattern"></div>
       </div>
       
-      <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-8 relative z-10">
-        <div class="md:w-1/2 mb-8 md:mb-0 slide-in-left">
-          <div class="image-frame">
-            <img src="/images/ikhlasHussain1.jpeg" alt="Ikhlas Hussain - Professional Realtor" class="rounded-full mx-auto md:mx-0 md:ml-0 md:mr-8 max-w-xs md:max-w-md hover-tilt"/>
+      <div class="container mx-auto px-5 sm:px-4 flex flex-col md:flex-row items-center justify-center gap-10 md:gap-12 relative z-10">
+        <div data-reveal class="w-full md:w-5/12 flex justify-center">
+          <div class="image-frame inline-block rounded-full">
+            <img src="assets/images/ikhlasHussain1.webp" alt="Ikhlas Hussain - Professional Realtor" loading="lazy" decoding="async" width="400" height="400" class="rounded-full w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 object-cover hover-tilt"/>
           </div>
         </div>
-        <div class="md:w-1/2 slide-in-right">
-          <h2 class="text-4xl font-semibold text-gray-800 mb-8 pb-4 animated-gradient-text">About Me</h2>
-          <div class="text-lg text-gray-600 leading-relaxed space-y-4 stagger-fade-in">
-            <p>As a seasoned banker, my proficiency encompasses a wide spectrum, including international banking, wealth and trust management, strategic marketing prowess, and a knack for connecting with people. Leveraging 38 years of banking wisdom, I'm poised to make a remarkable impact in the real estate arena.</p>
-            <p>I successfully managed a portfolio of $151 billion in assets, which included overseeing the world's largest business development center. I have also prepared over 100 feasibility reports for institutions such as the World Bank, Asian Development Bank, and the Industrial Development Bank of Pakistan (IDBP), securing financing for various industrial projects in Pakistan.</p>
-            <p>Currently, I am part of the experienced team at <a href="https://camberrealestate.com/" class="text-blue-500 hover:underline" target="_blank">Camber Real Estate</a> in Massachusetts. Our specialties include residential and commercial real estate, new construction, auctions, rehabs, rentals, insurance, and mortgage services. Driven by a passion for excellent customer service and a profound understanding of the housing market, I am committed to ensuring a smooth and successful home-buying journey for my clients.</p>
-            <p>I am proficient in speaking <span class="font-semibold text-blue-600">Urdu, Hindi, Punjabi, and Pashto</span>.</p>
-            <p>Outside of my professional pursuits, I also contribute as a volunteer for <a href="https://www.mcssnewengland.org" class="text-blue-500 hover:underline" target="_blank">MCSS New England</a>, a non-profit organization dedicated to supporting the underprivileged throughout New England.</p>
+        <div class="w-full md:w-7/12 text-center md:text-left">
+          <h2 data-reveal class="text-3xl sm:text-4xl font-semibold text-gray-800 mb-8 pb-3 animated-gradient-text mx-auto md:mx-0">About Me</h2>
+          <div class="text-base sm:text-lg text-gray-600 leading-relaxed space-y-4 text-left max-w-prose mx-auto md:mx-0">
+            <p data-reveal style="--d: 0.10s">As a seasoned banker, my proficiency encompasses a wide spectrum, including international banking, wealth and trust management, strategic marketing prowess, and a knack for connecting with people. Leveraging 38 years of banking wisdom, I'm poised to make a remarkable impact in the real estate arena.</p>
+            <p data-reveal style="--d: 0.16s">I successfully managed a portfolio of $151 billion in assets, which included overseeing the world's largest business development center. I have also prepared over 100 feasibility reports for institutions such as the World Bank, Asian Development Bank, and the Industrial Development Bank of Pakistan (IDBP), securing financing for various industrial projects in Pakistan.</p>
+            <p data-reveal style="--d: 0.22s">Currently, I am part of the experienced team at <a href="https://camberrealestate.com/" class="text-blue-500 hover:underline" target="_blank">Camber Real Estate</a> in Massachusetts. Our specialties include residential and commercial real estate, new construction, auctions, rehabs, rentals, insurance, and mortgage services. Driven by a passion for excellent customer service and a profound understanding of the housing market, I am committed to ensuring a smooth and successful home-buying journey for my clients.</p>
+            <p data-reveal style="--d: 0.28s">I am proficient in speaking <span class="font-semibold text-blue-600">Urdu, Hindi, Punjabi, and Pashto</span>.</p>
+            <p data-reveal style="--d: 0.34s">Outside of my professional pursuits, I also contribute as a volunteer for <a href="https://www.mcssnewengland.org" class="text-blue-500 hover:underline" target="_blank">MCSS New England</a>, a non-profit organization dedicated to supporting the underprivileged throughout New England.</p>
           </div>
         </div>
       </div>
@@ -226,7 +250,7 @@
       </div>
       
       <div class="container mx-auto px-4 relative z-10">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center text-white">
           <div class="stat-item stat-card">
             <div class="text-4xl md:text-5xl font-bold mb-2 stat-number" data-target="38">0</div>
             <div class="text-sm md:text-base text-blue-200">Years of Experience</div>
@@ -257,25 +281,46 @@
       
       <div class="container mx-auto px-4 relative z-10">
         <div class="text-center">
-          <h2 class="text-4xl font-semibold text-white mb-12 pb-4">Let's Connect</h2>
+          <h2 data-reveal class="text-3xl sm:text-4xl font-semibold text-white mb-8 pb-3">Let's Connect</h2>
 
-          <p class="text-lg text-gray-300 leading-relaxed mx-auto max-w-2xl mb-4">Have questions? Ready to schedule a viewing?</p>
-          <p class="text-xl text-white font-semibold leading-relaxed mx-auto max-w-2xl mb-8">I'm here to help you find your dream home!</p>
+          <p data-reveal style="--d: 0.18s" class="text-lg text-gray-300 leading-relaxed mx-auto max-w-2xl mb-3">Have questions? Ready to schedule a viewing?</p>
+          <p data-reveal style="--d: 0.24s" class="text-xl text-white font-semibold leading-relaxed mx-auto max-w-2xl mb-8">I'm here to help you find your dream home!</p>
 
-          <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
-            <a class="p-4 font-bold bg-slate-600 hover:bg-sky-700 rounded-lg text-lg text-white leading-relaxed expand-on-hover min-w-[280px]" href="mailto:ikhlashussain@live.com?subject=Customer Inquiry - IkhlasRealty.com">
+          <div data-reveal style="--d: 0.30s" class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
+            <a class="px-6 py-4 font-bold bg-slate-700 hover:bg-sky-700 rounded-xl text-base sm:text-lg text-white leading-relaxed expand-on-hover w-full sm:w-auto sm:min-w-[260px]" href="mailto:ikhlashussain@live.com?subject=Customer Inquiry - IkhlasRealty.com">
               📧 ikhlashussain@live.com
             </a>
-            <a class="p-4 font-bold bg-slate-600 hover:bg-sky-700 rounded-lg text-lg text-white leading-relaxed expand-on-hover min-w-[280px]" href="tel:6177636887">
+            <a class="px-6 py-4 font-bold bg-slate-700 hover:bg-sky-700 rounded-xl text-base sm:text-lg text-white leading-relaxed expand-on-hover w-full sm:w-auto sm:min-w-[260px]" href="tel:6177636887">
               📞 (617) 763-6887
             </a>
+          </div>
+
+          <div data-reveal style="--d: 0.36s" class="max-w-2xl mx-auto mt-10 text-left">
+            <div class="bg-slate-800/90 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+              <div class="text-center mb-6">
+                <h3 class="text-2xl font-semibold text-white mb-2">Send a Direct Inquiry</h3>
+                <p class="text-gray-300 text-sm sm:text-base">Complete this form to get directly in touch with me today.</p>
+              </div>
+              <form id="contact-form" class="grid gap-4">
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <input type="text" id="contact-name" name="name" placeholder="Full Name" required class="form-input" />
+                  <input type="email" id="contact-email" name="email" placeholder="Email Address" required class="form-input" />
+                </div>
+                <input type="tel" id="contact-phone" name="phone" placeholder="Phone Number (Optional)" class="form-input" />
+                <textarea id="contact-message" name="message" rows="5" placeholder="How can I help you?" required class="form-textarea"></textarea>
+                <button type="submit" class="cta-button bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-full py-3.5 px-6 w-full text-lg mt-2">
+                  Send Inquiry
+                </button>
+                <p id="contact-feedback" class="text-sm text-center text-green-300 hidden"></p>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 py-12">
+    <footer class="bg-gray-800 pt-12 pb-24 sm:pb-12">
       <div class="container mx-auto px-4">
         <div class="text-center mb-8">
           <h2 class="text-3xl font-semibold text-white mb-4">
@@ -298,23 +343,21 @@
         </div>
         
         <div class="border-t border-gray-700 pt-6">
-          <p class="text-gray-400 text-center text-sm">&copy; <span id="footer-year"></span> Ikhlas Hussain. All rights reserved. | <a href="https://camberrealestate.com/" class="hover:text-white transition-colors" target="_blank">Camber Real Estate</a></p>
+          <p class="text-gray-400 text-center text-sm footer-links"><span>©&nbsp;<span id="footer-year"></span>&nbsp;Ikhlas Hussain</span><span class="footer-divider" aria-hidden="true">|</span><a href="privacy-policy.html" class="footer-link">Privacy Policy</a><span class="footer-divider" aria-hidden="true">|</span><a href="terms-of-service.html" class="footer-link">Terms of Service</a><span class="footer-divider" aria-hidden="true">|</span><a href="https://camberrealestate.com/" class="footer-link" target="_blank" rel="noopener">Camber Real Estate</a></p>
         </div>
       </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" class="fixed bottom-8 right-8 bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-50">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-      </svg>
-    </button>
+    <!-- Portfolio Credit -->
+    <a href="https://osaym.com" target="_blank" rel="noopener" class="credit-badge" title="Built by Osaym.com">
+      <span class="credit-label">Built by</span>
+      <span class="credit-brand">Osaym.com</span>
+      <span class="credit-arrow" aria-hidden="true">↗</span>
+    </a>
 
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-[1001] transition-all duration-150" style="width: 0%"></div>
 
-    <script src="/js/hamburger.js"></script>
-    <script src="/js/yearUpdate.js"></script>
-    <script src="/js/scroll-effects.js"></script>
+    <script src="assets/js/main.js" defer></script>
   </body>
 </html>

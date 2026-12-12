@@ -1,2 +1,70 @@
+# macOS
 .DS_Store
-images/.DS_Store
+.DS_Store?
+*.swp
+*~
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+.sublime-grunt.cache
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+
+# Node (if using npm/build tools in future)
+node_modules/
+npm-debug.log
+package-lock.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS-specific
+Thumbs.db
+.thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+*~
+*.swp
+*.swo
+
+# Compiled/build outputs
+*.css.map
+*.js.map
+dist/
+build/
+
+# Archive files
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# OS cache
+.cache/
+.venv
+
